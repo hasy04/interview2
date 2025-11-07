@@ -1,0 +1,67 @@
+You are a professional full-stack developer. 
+Build a complete, modern AI Mock Interview Web App using React + Vite (or Next.js if easier) for the frontend, Node.js (Express) for backend routes, and TailwindCSS for styling.
+
+🧠 PURPOSE:
+The app should simulate a real AI mock interview. 
+The interviewer is powered by the Groq API (for LLM) and Murf API (for text-to-speech). 
+The candidate can reply either by typing or speaking. 
+If using speech, the audio should be transcribed via the Groq Whisper endpoint before sending back to the AI interviewer.
+
+🎯 REQUIREMENTS:
+
+1. **Frontend (React/Next.js)**
+   - Clean, minimalist “Google-like” interface.
+   - “Start Interview” button that initializes session with Groq API.
+   - Chat-style interface showing:
+       - Interviewer messages (AI bubble)
+       - Candidate replies (user bubble)
+   - Option to record voice input and convert to text (use browser’s MediaRecorder).
+   - Button to replay interviewer question via Murf TTS.
+   - Loading animation while Groq processes.
+   - Use TailwindCSS for styling (light theme, subtle animations).
+   - Responsive layout for desktop + mobile.
+
+2. **Backend (Node/Express)**
+   - Endpoint `/api/interview` → Handles conversation flow.
+   - On first call, send system prompt to Groq API:
+     ```
+     You are an AI interviewer. 
+     Ask one question at a time and wait for the candidate’s response.
+     After about 5–6 questions, provide a short performance summary.
+     ```
+   - On subsequent calls, include previous messages to continue conversation.
+   - Use environment variables:
+     - GROQ_API_KEY
+     - MURF_API_KEY
+   - Endpoint `/api/voice` → Accepts interviewer text, sends it to Murf API, returns playable audio URL or base64 data.
+
+3. **Integration Flow**
+   - Frontend calls `/api/interview` to get the next interviewer question.
+   - Backend sends user’s last answer to Groq API → gets next question.
+   - Response text is shown in chat and also sent to `/api/voice` for TTS playback via Murf.
+   - User can type or record a reply → submit → next cycle continues.
+   - After session ends (evaluation phase), display AI summary.
+
+4. **Styling & UX**
+   - Rounded chat bubbles with fade-in animation (Framer Motion optional).
+   - Floating mic icon for voice recording.
+   - Smooth scroll to newest message.
+   - Typing indicator (“Interviewer is thinking...”).
+   - Minimal navbar with app name and restart option.
+
+5. **Tech Stack**
+   - React + TailwindCSS + Framer Motion (frontend)
+   - Node.js (Express) backend with axios/fetch for API calls
+   - No database needed for demo version.
+   - All keys stored in `.env`.
+
+6. **Notes**
+   - Use `fetch` or `axios` for API requests.
+   - Ensure CORS enabled for local testing.
+   - Include example `.env` file.
+   - Code must be clean and commented for easy presentation.
+
+Finally, once built, output:
+- Folder structure
+- Example `.env` file
+- Instructions to run locally (`npm install`, `npm run dev`)
